@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Košarica | Čebelarstvo Hrenovec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Lato', sans-serif;
+            background-color: #faf8f3;
+            color: #3d2a14;
+        }
+        header {
+            background: linear-gradient(135deg, #f5c842 0%, #c9912b 100%);
+            padding: 30px 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+        }
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+        .cart-item {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(61,42,20,0.12);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total {
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 30px;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #f5c842 0%, #c9912b 100%);
+            color: #3d2a14;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Košarica</h1>
+    <p>Vaši izbrani izdelki</p>
+</header>
+
+<main class="container">
+    <div id="cart"></div>
+    <div class="total" id="total"></div>
+
+    <a href="trgovina.html" class="btn">Nazaj v trgovino</a>
+</main>
+
+<script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartDiv = document.getElementById('cart');
+    const totalDiv = document.getElementById('total');
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartDiv.innerHTML = '<p>Košarica je prazna.</p>';
+    } else {
+        cart.forEach(item => {
+            total += item.price;
+            cartDiv.innerHTML += `
+                <div class="cart-item">
+                    <span>${item.name}</span>
+                    <strong>${item.price.toFixed(2)} €</strong>
+                </div>
+            `;
+        });
+        totalDiv.innerText = 'Skupaj: ' + total.toFixed(2) + ' €';
+    }
+</script>
+
+</body>
+</html>

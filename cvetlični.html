@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cvetlični med | Čebelarstvo Hrenovec</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Lato&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Lato', sans-serif;
+            background: #faf8f3;
+            color: #3d2a14;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+        }
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #f5c842, #c9912b);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #3d2a14;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<main class="container">
+    <img src="https://www.medex.si/media/catalog/product/cache/9e694e6d56b778f06f02db6408d22ff8/3/0/30010-01-nbhst-v1.jpg" alt="Cvetlični med">
+
+    <div>
+        <h1>Cvetlični med</h1>
+        <p>
+            Cvetlični med je blag, aromatičen in primeren za vsakodnevno uporabo.
+            Pridobljen je iz nektarja različnih cvetlic slovenskih pašnikov.
+        </p>
+
+        <p>
+            ✔️ 100 % naravno<br>
+            ✔️ brez dodatkov<br>
+            ✔️ pridelano v Sloveniji
+        </p>
+
+        <div class="price">8,50 €</div>
+
+        <button class="btn" onclick="addToCart('Cvetlični med', 9.50)">
+            Dodaj v košarico
+        </button>
+        <a href="trgovina.html" class="btn">Nazaj v trgovino</a>
+    </div>
+</main>
+
+<script>
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.location.href = 'kosarica.html';
+}
+</script>
+
+</body>
+</html>
